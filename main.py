@@ -3,8 +3,6 @@
 Author: Amelia Garza
 GitHub Link: https://github.com/Amelia-SG/book-analyzer
 Project: Book Analyzer (CS I Project)
-Extra credit: Implement new feature:
-    if choice == '6', new feature 'List books' will be executed: all books in the library are displayed.
 """
 
 #import requests
@@ -25,7 +23,8 @@ my_library = {
 
 
 STOP_WORDS = set()
-with open("EN-Stopwords.txt", "r") as file:
+
+with open("EN-Stopwords.txt", "r", encoding="utf-8") as file:
     for stop_word in file:
         STOP_WORDS.add(stop_word.strip().lower())
 
@@ -78,8 +77,7 @@ def plot_results(stats, title):
 
     for word, count in stats:
         bar_length = int((count / max_count) * 40)
-        print(f"{word:<12} | {'█'*bar_length} ({count})")
-    print(type(stats))  # Hint: it's a lists, so use a loop to print content 
+        print(f"{word:<12} | {'█'*bar_length} ({count})")# Hint: it's a lists, so use a loop to print content 
 
 # -----------------------------
 # MENU SYSTEM
@@ -92,24 +90,24 @@ def main():
         print("2. Remove Book")
         print("3. Update Book URL")
         print("4. Analyze a Book")
-        print("5. List Books")
-        print("6. Exit")
+        print("5. Exit")
         
         
 
-        choice = input("\nSelect (1-6): ")
+        choice = input("\nSelect (1-5): ")
 
         if choice == '1':
             # Add new books to the dictionary (use this website: https://www.gutenberg.org/browse/scores/top)
                 # (e.g., " The Hobbit " (with space) and "the hobbit" should be treated as the same book.) (1 point)
-            name = input("Enter Book Title: ").strip().lower()
+            in_name = input("Enter Book Title: ")
+            name = in_name.strip().lower()
             url = input("Enter Gutenberg .txt URL: ").strip()
 
     
             if name == "" or url == "":
                 print("Error: Book title or URL cannot be empty.")
             elif name in my_library:
-                print(f"Error: '{name}' already exists in the library.")
+                print(f"Error: '{in_name}' already exists in the library.")
             else:
                 my_library[name] = url
                 print(f"'{name}' added.")
@@ -165,13 +163,8 @@ def main():
                     plot_results(stats, target_key)
             else:
                 print("Error: Book not found.")
-
-        elif choice == '5': #New Feature
-            print("Books in Library:")
-            for book in my_library:
-                print("-", book.title())
         
-        elif choice == '6':
+        elif choice == '5':
             print("Goodbye!")
             break
 
