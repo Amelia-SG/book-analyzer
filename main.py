@@ -1,9 +1,10 @@
+
 """
 Author: Amelia Garza
-GitHub Link: https://github.com/your-username/your-repo
+GitHub Link: https://github.com/Amelia-SG/book-analyzer
 Project: Book Analyzer (CS I Project)
-Extra credit: I have fixed the bug in line no:.... or 
-              I implemeted a new feature:  if choice == '6', new feature ............ will be executed
+Extra credit: Implement new feature:
+    if choice == '6', new feature 'List books' will be executed: all books in the library are displayed.
 """
 
 #import requests
@@ -22,17 +23,12 @@ my_library = {
     
 }
 
-# TODO 3: Read stop words from a file instead; this file "EN-Stopwords" contains thousands stop words(2 points)
+
 STOP_WORDS = set()
-with open("EN-Stopwords.txt", "r", encoding=="utf-8") as file:
+with open("EN-Stopwords.txt", "r") as file:
     for stop_word in file:
         STOP_WORDS.add(stop_word.strip().lower())
 
-
-#STOP_WORDS = {
-#    "the", "and", "to", "of", "in", "i",
-#    "a", "it", "that", "was"
-#}
 
 # -----------------------------
 # FETCH BOOK
@@ -41,13 +37,13 @@ with open("EN-Stopwords.txt", "r", encoding=="utf-8") as file:
 def fetch_book(url):
     """Download text from a URL."""
     try:
-    # TODO 4: Handle exceptions (network errors, invalid URLs, etc.) (1 point)
+    
         response = requests.get(url, timeout=10)
         response.raise_for_status()
         return response.text
     
     except requests.exceptions.RequestException as e:
-        print("Error fetching book:", e)
+        print("Error occurred:", e)
         return None
 
 # -----------------------------
@@ -74,13 +70,15 @@ def analyze_text(words):
 # -----------------------------
 # VISUALIZATION (BAR CHART)
 # -----------------------------
-# TODO 5: Implement the following function (2 points)
 def plot_results(stats, title):
     """Create a bar chart of word frequencies."""
-    print(f"\nTop Words in {title}")
+    print(f"\n--- Top 10 Words in {title} ---\n")
     
+    max_count = stats[0][1]
+
     for word, count in stats:
-        print(f"{word:15} {'█'*count} ({count})")
+        bar_length = int((count / max_count) * 40)
+        print(f"{word:<12} | {'█'*bar_length} ({count})")
     print(type(stats))  # Hint: it's a lists, so use a loop to print content 
 
 # -----------------------------
@@ -94,25 +92,24 @@ def main():
         print("2. Remove Book")
         print("3. Update Book URL")
         print("4. Analyze a Book")
+        print("5. List Books")
         print("6. Exit")
         
-        print("5. List Books")
+        
 
-        choice = input("\nSelect (1-5): ")
+        choice = input("\nSelect (1-6): ")
 
         if choice == '1':
             # Add new books to the dictionary (use this website: https://www.gutenberg.org/browse/scores/top)
-            # TODO 1.1: Normalize input by removing extra spaces and ignoring case.
                 # (e.g., " The Hobbit " (with space) and "the hobbit" should be treated as the same book.) (1 point)
             name = input("Enter Book Title: ").strip().lower()
             url = input("Enter Gutenberg .txt URL: ").strip()
 
-            # TODO 1.2: Validate that the Book title or URL is not empty (1 point)
-            # TODO 1.3: Prevent duplicate book names (1 point)
+    
             if name == "" or url == "":
-                print("")
+                print("Error: Book title or URL cannot be empty.")
             elif name in my_library:
-                print("")
+                print(f"Error: '{name}' already exists in the library.")
             else:
                 my_library[name] = url
                 print(f"'{name}' added.")
@@ -120,10 +117,10 @@ def main():
         elif choice == '2':
             # Remove books from the dictionary
             name = input("Enter title to remove: ").strip().lower()
-            #TODO 2: Handle missing books—check if the title exists before trying to delete it.(2 points)
+            
             if name in my_library:
                 del my_library[name]
-                print(f"{name} removed.")
+                print(f"'{name}' removed.")
             else:
                 print("Book not found.")
 
@@ -169,7 +166,7 @@ def main():
             else:
                 print("Error: Book not found.")
 
-        elif choice == '5':
+        elif choice == '5': #New Feature
             print("Books in Library:")
             for book in my_library:
                 print("-", book.title())
